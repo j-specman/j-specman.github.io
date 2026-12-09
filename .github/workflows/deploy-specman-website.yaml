@@ -38,7 +38,7 @@ jobs:
         run: mvn -B package -Dspecman.clone=specman
 
       - name: Assemble site
-        run: cp -r index.html css assets _site/
+        run: cp -r index.html privacy.html datenschutz.html impressum.html legal-notice.html css assets _site/
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
