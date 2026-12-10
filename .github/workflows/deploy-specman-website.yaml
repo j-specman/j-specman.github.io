@@ -33,6 +33,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+          cache: maven
 
       - name: Build manual and release history
         run: mvn -B package -Dspecman.clone=specman
