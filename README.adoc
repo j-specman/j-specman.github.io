@@ -19,6 +19,7 @@ The online manual and the release history come from a tricky but easy-to-use sem
 |`releasenotes/` |Release notes, one Markdown file per release. They are the source of the release history.
 |`releasenotes-theme/` |Pandoc template of the release history pages
 |`tools/ReleaseHistory.java` |Builds the release history pages. It is started directly from its source with `java`, there is no compile step. The Javadoc explains why.
+|`tools/square-window.ps1` |Windows helper which sets a window to an exact size for screenshots, see <<Screenshots in an exact size>>
 |`pom.xml` |Maven build of the manual and the release history, see <<Publishing operations>>
 |`.github/workflows/deploy-specman-website.yaml` |Workflow which builds the site and deploys it to GitHub Pages
 |===
@@ -87,6 +88,25 @@ Released: 2026-11-07
 ----
 
 The line `Released: <ISO date>` is required, the build fails without it. The index lists the releases by version, newest first, with the date behind the version.
+
+## Screenshots in an exact size
+The diagram tiles of the landing page are square. To take a screenshot of a Specman window (for example a diagram editor) in exactly the size the tile needs, without cropping it afterwards, the PowerShell script `tools/square-window.ps1` sets a window to an exact size. It is for Windows only and doesn't need any installation.
+
+[source,powershell]
+----
+# Show the titles of all visible windows, to find the one to resize
+powershell -File tools\square-window.ps1 -List
+
+# Outer size 800 x 800 (what Alt+PrintScreen or the window mode of the Snipping Tool captures)
+powershell -File tools\square-window.ps1 -TitleLike 'Class Diagram' -Size 800
+
+# Inner size 800 x 800 (the area below the title bar, without the window border)
+powershell -File tools\square-window.ps1 -TitleLike 'Class Diagram' -Size 800 -Measure client
+----
+
+`-TitleLike` is a pattern for the window title with `*` as wildcard. A pattern without `*` has to match the whole title, so `'Class Diagram'` only finds a window with exactly that title, while `'*Class Diagram*'` finds any title containing it. The script prints the size of the window before and after the change.
+
+The tool palette on the left of a diagram editor belongs to the inner area. If the drawing area itself is to be square, make the window wider by the width of the palette or collapse the palette first.
 
 ## Pinning the source branch
 Any local publishing work refers to a clone of the Specman repository, which is expected to be next to this clone directory in `../specman`. It is up to the maintainer which branch is checked out there. See above for how to change the location.
