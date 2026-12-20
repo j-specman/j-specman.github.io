@@ -180,6 +180,121 @@ a {
   color: #8fd4b0;
 }
 
+.diagrams {
+  padding: 3.5rem 0;
+}
+
+.diagrams h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.8rem;
+}
+
+.diagrams .lead {
+  max-width: 48rem;
+  margin: 0 0 2rem;
+  color: var(--muted);
+}
+
+.points {
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+.points li {
+  position: relative;
+  margin-bottom: 0.75rem;
+  padding-left: 1.6rem;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.points strong {
+  color: var(--text);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem 1.25rem;
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery a.zoom {
+  display: block;
+  cursor: zoom-in;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 0.4rem;
+  background: #fff;
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s ease-out;
+}
+
+.gallery a.zoom:hover img {
+  transform: translateY(-0.2rem);
+}
+
+.gallery figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.gallery figcaption strong {
+  color: var(--text);
+}
+
+dialog.lightbox {
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  max-width: 96vw;
+  max-height: 96vh;
+  overflow: visible;
+  cursor: zoom-out;
+}
+
+dialog.lightbox::backdrop {
+  background: rgba(5, 10, 20, 0.88);
+}
+
+dialog.lightbox img {
+  display: block;
+  max-width: 96vw;
+  margin: 0 auto;
+  border-radius: 0.4rem;
+  background: #fff;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.6);
+}
+
+dialog.lightbox p {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  color: var(--muted);
+}
+
 .features {
   padding: 3.5rem 0;
   border-top: 1px solid var(--line);
@@ -265,6 +380,10 @@ a {
 }
 
 @media (max-width: 52rem) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
   }
