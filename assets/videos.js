@@ -1,9 +1,7 @@
 // Video page: language switch for texts, posters and recordings. The posters open the recording in a new
 // tab. Without JavaScript they link directly to the English recording.
 (function () {
-  // TEMPORARY: recordings from the specman.videos checkout next to this repository.
-  // Replace by the final hosting location. Works when the page is opened as a local file.
-  var VIDEO_BASE = '../specman.videos/';
+  var VIDEO_BASE = 'assets/videos/';
   var STORAGE_KEY = 'specman-video-language';
   var LANGUAGES = ['en', 'de'];
 
@@ -24,7 +22,7 @@
   }
 
   function videoUrl(id) {
-    return VIDEO_BASE + id + '/' + id + '.' + language + '-final.mp4';
+    return VIDEO_BASE + id + '.' + language + '.mp4';
   }
 
   function applyLanguage() {
