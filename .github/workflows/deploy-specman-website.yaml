@@ -40,9 +40,9 @@ jobs:
 
       - name: Assemble site
         run: |
-          cp -r index.html privacy.html datenschutz.html impressum.html legal-notice.html css assets _site/
+          cp -r index.html videos.html privacy.html datenschutz.html impressum.html legal-notice.html css assets _site/
           # Cache busting: every deployment gets a new version in the URLs of CSS, JavaScript and diagram images
-          sed -i "s/__VERSION__/${GITHUB_SHA::7}/g" _site/index.html _site/privacy.html _site/datenschutz.html _site/impressum.html _site/legal-notice.html
+          sed -i "s/__VERSION__/${GITHUB_SHA::7}/g" _site/index.html _site/videos.html _site/privacy.html _site/datenschutz.html _site/impressum.html _site/legal-notice.html
           if grep -l "__VERSION__" _site/*.html; then echo "Version placeholder left in the pages above"; exit 1; fi
 
       - name: Upload site
